@@ -1,0 +1,6 @@
+uart_config:
+  ros__parameters:
+    serial_port: "/dev/ttyACM0"
+    baud_rate: 921600
+    func_code_send: 1
+    func_code_receive: 2

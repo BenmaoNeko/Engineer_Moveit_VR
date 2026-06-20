@@ -1,0 +1,10 @@
+joy_servo_node_v2:
+  ros__parameters:
+    # 路径规划速度 (MoveGroup)
+    move_group_max_velocity_scaling_factor: 0.5
+    move_group_max_acceleration_scaling_factor: 0.5
+
+    # Servo 手柄控制速度缩放
+    servo_linear_scale: 0.5
+    servo_angular_scale: 1.0
+    servo_joint_scale: 1.0

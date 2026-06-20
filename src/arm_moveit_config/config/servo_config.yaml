@@ -1,0 +1,58 @@
+# MoveIt Servo 运行参数
+moveit_servo:
+  ros__parameters:
+    ## 基础信息 (需根据你的 SRDF 确认)
+    # 你的规划组名称，通常在 SRDF 中定义，对应你列出的 7 个关节
+    move_group_name: arm 
+    # 机械臂的基座坐标系
+    planning_frame: base_link
+    # 末端执行器的链接名称
+    ee_frame_name: planning_tip_link
+    # 控制指令的参考坐标系
+    robot_link_command_frame: base_link
+
+    ## 输入指令类型
+    # "unitless" → 输入值在 [-1:1] 范围 (如手柄/VR), 超出范围直接丢弃
+    # "speed_units" → 输入值是实际速度 m/s 和 rad/s (如 ArUco 遥操作)
+    command_in_type: unitless
+
+    ## 核心发布参数
+    publish_period: 0.01  # 100Hz，建议与你的 controller_manager update_rate 一致
+    low_latency_mode: true  # VR 低延迟优先：收到 JointJog/Twist 后尽快发布
+
+    # 关键：对接你的 ros2_control 话题
+    # 格式：/<controller_name>/joint_trajectory
+    command_out_topic: /arm_controller/joint_trajectory
+    command_out_type: trajectory_msgs/JointTrajectory
+    
+    # 你的控制器支持 position 和 velocity，所以这里可以都开启
+    publish_joint_positions: true
+    publish_joint_velocities: true
+    publish_joint_accelerations: false
+    use_command_state_for_joint_servo: false
+
+    ## 输出平滑
+    # MoveIt Servo 默认 1.5；数值越大越平滑但越滞后。VR 遥操作优先降低手腕旋转滞后。
+    smoothing_filter_plugin_name: "online_signal_smoothing::ButterworthFilterPlugin"
+    butterworth_filter_coeff: 1.01
+
+    ## 运动速度限制 (仅在 command_in_type="unitless" 时使用)
+    scale:
+      linear: 0.7      # 笛卡尔线性速度最大值 (m/s)
+      rotational: 8.0   # 笛卡尔旋转速度最大值 (rad/s) — VR需要快速响应
+      joint: 1.5       # JointJog 最大关节速度 (rad/s)；需与 vr_redundancy.servo_joint_scale 匹配
+
+    ## 避障与安全
+    check_collisions: true
+    collision_check_rate: 10.0
+    self_collision_proximity_threshold: 0.01
+    scene_collision_proximity_threshold: 0.02
+    
+    # 奇异点检测 (参考 Panda 标准值)
+    lower_singularity_threshold: 17.0
+    hard_stop_singularity_threshold: 30.0
+    leaving_singularity_threshold_multiplier: 2.0
+    incoming_command_timeout: 0.1  # 必须保证输入频率 > 10Hz
+    
+    # 明确指定输入话题
+    cartesian_command_in_topic: ~/delta_twist_cmds

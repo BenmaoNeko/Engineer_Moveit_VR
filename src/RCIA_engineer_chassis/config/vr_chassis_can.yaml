@@ -1,0 +1,40 @@
+vr_chassis_can_node:
+  ros__parameters:
+    can_interface: can0
+    dry_run: true
+
+    drive_joy_topic: /pico4/left_joy
+    yaw_joy_topic: /pico4/right_joy
+    use_separate_yaw_topic: true
+
+    control_rate_hz: 200.0
+    joy_timeout_ms: 200
+    feedback_timeout_ms: 200
+    require_feedback: true
+
+    center_to_wheel_m: 0.274
+    wheel_radius_m: 0.075
+
+    max_vx_mps: 0.5
+    max_vy_mps: 0.5
+    max_wz_radps: 0.8
+    max_wheel_rpm: 1500.0
+    max_current_raw: 1500.0
+
+    vx_axis: 1
+    vy_axis: 0
+    wz_axis: 0
+    enable_button: 0
+    enable_axis: 2
+    enable_axis_threshold: 0.5
+    estop_button: 5
+    clear_estop_button: 6
+    deadband: 0.08
+    invert_vx: false
+    invert_vy: false
+    invert_wz: true
+
+    pid_kp: 1.0
+    pid_ki: 0.0
+    pid_kd: 0.0
+    pid_integral_limit: 500.0

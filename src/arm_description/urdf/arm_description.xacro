@@ -1,0 +1,735 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="arm_description" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find arm_description)/config/arm_dynamics.xacro" />
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0032847 -0.10508 -0.0086072"
+        rpy="0 0 0" />
+      <mass
+        value="${base_link_mass}" />
+      <inertia
+        ixx="${base_link_ixx}"
+        ixy="${base_link_ixy}"
+        ixz="${base_link_ixz}"
+        iyy="${base_link_iyy}"
+        iyz="${base_link_iyz}"
+        izz="${base_link_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/base_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Link1">
+    <inertial>
+      <origin
+        xyz="-0.0015137 -0.0064767 0.09456"
+        rpy="0 0 0" />
+      <mass
+        value="${Link1_mass}" />
+      <inertia
+        ixx="${Link1_ixx}"
+        ixy="${Link1_ixy}"
+        ixz="${Link1_ixz}"
+        iyy="${Link1_iyy}"
+        iyz="${Link1_iyz}"
+        izz="${Link1_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Link1.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Link1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint1"
+    type="revolute">
+    <origin
+      xyz="0 -0.1365 -0.14075"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-2.355"
+      upper="2.355"
+      effort="20"
+      velocity="3" />
+  </joint>
+  <link
+    name="Link2">
+    <inertial>
+      <origin
+        xyz="0.0019594 -0.040575 0.15913"
+        rpy="0 0 0" />
+      <mass
+        value="${Link2_mass}" />
+      <inertia
+        ixx="${Link2_ixx}"
+        ixy="${Link2_ixy}"
+        ixz="${Link2_ixz}"
+        iyy="${Link2_iyy}"
+        iyz="${Link2_iyz}"
+        izz="${Link2_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Link2.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Link2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint2"
+    type="revolute">
+    <origin
+      xyz="0 0.038 0.10825"
+      rpy="0 0 0" />
+    <parent
+      link="Link1" />
+    <child
+      link="Link2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.30"
+      upper="0.60"
+      effort="20"
+      velocity="3" />
+  </joint>
+  <link
+    name="Link3">
+    <inertial>
+      <origin
+        xyz="0.12793 -0.039417 0.0029574"
+        rpy="0 0 0" />
+      <mass
+        value="${Link3_mass}" />
+      <inertia
+        ixx="${Link3_ixx}"
+        ixy="${Link3_ixy}"
+        ixz="${Link3_ixz}"
+        iyy="${Link3_iyy}"
+        iyz="${Link3_iyz}"
+        izz="${Link3_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Link3.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Link3.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint3"
+    type="revolute">
+    <origin
+      xyz="0 0.001425 0.35"
+      rpy="0 0 0" />
+    <parent
+      link="Link2" />
+    <child
+      link="Link3" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.221"
+      upper="0.785"
+      effort="10"
+      velocity="3" />
+  </joint>
+  <link
+    name="Link4">
+    <inertial>
+      <origin
+        xyz="0.0388792934467657 0.00204259911345712 -6.35908243118988E-05"
+        rpy="0 0 0" />
+      <mass
+        value="${Link4_mass}" />
+      <inertia
+        ixx="${Link4_ixx}"
+        ixy="${Link4_ixy}"
+        ixz="${Link4_ixz}"
+        iyy="${Link4_iyy}"
+        iyz="${Link4_iyz}"
+        izz="${Link4_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Link4.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.913725490196078 0.925490196078431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Link4.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint4"
+    type="revolute">
+    <origin
+      xyz="0.234 -0.039425 -0.005"
+      rpy="0 0 0" />
+    <parent
+      link="Link3" />
+    <child
+      link="Link4" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-2.3555"
+      upper="2.3555"
+      effort="10"
+      velocity="3" />
+  </joint>
+  <link
+    name="Link5">
+    <inertial>
+      <origin
+        xyz="0.0643599842677602 -0.0163558671524104 -4.02204929708661E-05"
+        rpy="0 0 0" />
+      <mass
+        value="${Link5_mass}" />
+      <inertia
+        ixx="${Link5_ixx}"
+        ixy="${Link5_ixy}"
+        ixz="${Link5_ixz}"
+        iyy="${Link5_iyy}"
+        iyz="${Link5_iyz}"
+        izz="${Link5_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Link5.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Link5.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint5"
+    type="revolute">
+    <origin
+      xyz="0.048 0.02355 0"
+      rpy="0 0 0" />
+    <parent
+      link="Link4" />
+    <child
+      link="Link5" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="10"
+      velocity="3" />
+  </joint>
+  <link
+    name="Link6">
+    <inertial>
+      <origin
+        xyz="0.059100042309538 -0.0285801899521417 9.20352795834023E-05"
+        rpy="0 0 0" />
+      <mass
+        value="${Link6_mass}" />
+      <inertia
+        ixx="${Link6_ixx}"
+        ixy="${Link6_ixy}"
+        ixz="${Link6_ixz}"
+        iyy="${Link6_iyy}"
+        iyz="${Link6_iyz}"
+        izz="${Link6_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Link6.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Link6.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint6"
+    type="revolute">
+    <origin
+      xyz="0.07 0.006 0"
+      rpy="0 0 0" />
+    <parent
+      link="Link5" />
+    <child
+      link="Link6" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="8"
+      velocity="3" />
+  </joint>
+  <link
+    name="Link7">
+    <inertial>
+      <origin
+        xyz="0.0147254400119068 -0.00011095235840358 -6.4058373992093E-05"
+        rpy="0 0 0" />
+      <mass
+        value="${Link7_mass}" />
+      <inertia
+        ixx="${Link7_ixx}"
+        ixy="${Link7_ixy}"
+        ixz="${Link7_ixz}"
+        iyy="${Link7_iyy}"
+        iyz="${Link7_iyz}"
+        izz="${Link7_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Link7.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.913725490196078 0.925490196078431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Link7.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint7"
+    type="revolute">
+    <origin
+      xyz="0.08735 -0.02955 0"
+      rpy="0 0 0" />
+    <parent
+      link="Link6" />
+    <child
+      link="Link7" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-2.9655"
+      upper="2.9655"
+      effort="3"
+      velocity="3" />
+  </joint>
+  <link
+    name="gripper_base_link">
+    <inertial>
+      <origin
+        xyz="-0.0228379970933369 -3.81559358050236E-05 7.74642407608273E-07"
+        rpy="0 0 0" />
+      <mass
+        value="${gripper_base_link_mass}" />
+      <inertia
+        ixx="${gripper_base_link_ixx}"
+        ixy="${gripper_base_link_ixy}"
+        ixz="${gripper_base_link_ixz}"
+        iyy="${gripper_base_link_iyy}"
+        iyz="${gripper_base_link_iyz}"
+        izz="${gripper_base_link_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/gripper_base_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/gripper_base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_base"
+    type="fixed">
+    <origin
+      xyz="0.07595 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="Link7" />
+    <child
+      link="gripper_base_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="gripper_left_link">
+    <inertial>
+      <origin
+        xyz="0.0122882347210116 -0.0086879425983635 0.00264796091261332"
+        rpy="0 0 0" />
+      <mass
+        value="${gripper_left_link_mass}" />
+      <inertia
+        ixx="${gripper_left_link_ixx}"
+        ixy="${gripper_left_link_ixy}"
+        ixz="${gripper_left_link_ixz}"
+        iyy="${gripper_left_link_iyy}"
+        iyz="${gripper_left_link_iyz}"
+        izz="${gripper_left_link_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/gripper_left_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.231372549019608 0.376470588235294 0.701960784313725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/gripper_left_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_left"
+    type="prismatic">
+    <origin
+      xyz="0.00235 0.04515 0"
+      rpy="0 0 0" />
+    <parent
+      link="gripper_base_link" />
+    <child
+      link="gripper_left_link" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-0.04"
+      upper="0"
+      effort="3"
+      velocity="1" />
+  </joint>
+  <link
+    name="gripper_right_link">
+    <inertial>
+      <origin
+        xyz="0.0127415306712582 0.00896883756332116 -0.0027100983339991"
+        rpy="0 0 0" />
+      <mass
+        value="${gripper_right_link_mass}" />
+      <inertia
+        ixx="${gripper_right_link_ixx}"
+        ixy="${gripper_right_link_ixy}"
+        ixz="${gripper_right_link_ixz}"
+        iyy="${gripper_right_link_iyy}"
+        iyz="${gripper_right_link_iyz}"
+        izz="${gripper_right_link_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/gripper_right_link.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.231372549019608 0.376470588235294 0.701960784313725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/gripper_right_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_right"
+    type="prismatic">
+    <origin
+      xyz="0.00235 -0.04515 0"
+      rpy="0 0 0" />
+    <parent
+      link="gripper_base_link" />
+    <child
+      link="gripper_right_link" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="0"
+      upper="0.04"
+      effort="3"
+      velocity="1" />
+  </joint>
+  <link
+    name="Left_save_eng">
+    <inertial>
+      <origin
+        xyz="-0.0155932687633991 5.30107689689086E-08 0.0884331328557834"
+        rpy="0 0 0" />
+      <mass
+        value="${Left_save_eng_mass}" />
+      <inertia
+        ixx="${Left_save_eng_ixx}"
+        ixy="${Left_save_eng_ixy}"
+        ixz="${Left_save_eng_ixz}"
+        iyy="${Left_save_eng_iyy}"
+        iyz="${Left_save_eng_iyz}"
+        izz="${Left_save_eng_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Left_save_eng.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.772549019607843 0.752941176470588 0.733333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <!-- <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Left_save_eng.stl" />
+      </geometry> -->
+    </collision>
+  </link>
+  <joint
+    name="left_save"
+    type="fixed">
+    <origin
+      xyz="0.1785 0.19956 -0.019255"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="Left_save_eng" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="Right_save_eng">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="${Right_save_eng_mass}" />
+      <inertia
+        ixx="${Right_save_eng_ixx}"
+        ixy="${Right_save_eng_ixy}"
+        ixz="${Right_save_eng_ixz}"
+        iyy="${Right_save_eng_iyy}"
+        iyz="${Right_save_eng_iyz}"
+        izz="${Right_save_eng_izz}" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/visual/Right_save_eng.stl" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <!-- <geometry>
+        <mesh
+          filename="package://arm_description/meshes/collison/Right_save_eng.stl" />
+      </geometry> -->
+    </collision>
+  </link>
+  <joint
+    name="right_save"
+    type="fixed">
+    <origin
+      xyz="-0.178500000000004 0.199557908078491 -0.019254784348686"
+      rpy="0 0 -1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="Right_save_eng" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link name="planning_tip_link" />
+  <joint name="planning_tip_joint" type="fixed">
+    <origin xyz="0.1 0 0" rpy="0 0 0" />
+    <parent link="gripper_base_link" />
+    <child link="planning_tip_link" />
+  </joint>
+</robot>

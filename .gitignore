@@ -1,0 +1,49 @@
+# ROS / colcon generated outputs
+build/
+install/
+log/
+logs/
+
+# Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Editor and IDE state
+.vscode/
+.idea/
+
+# Android / Gradle generated outputs
+.gradle/
+**/app/build/
+
+# Local OMX / agent runtime state
+.omx/
+.codex/
+.agents/
+.hypothesis/
+
+# Presentation, report, and packaged artifacts
+ppt/
+ppt-*/
+ppt-master-editable/
+*.ppt
+*.pptx
+*.docx
+*.zip
+*.bundle
+
+# Local generated robot/model artifacts
+*.ikcache
+*.db
+export.log
+
+# Unrelated vision/tracking projects kept out of this repository
+3DObjectTracking-master/
+RCIA_Energy_trace/
+FoundationPose-main/
+FoundationPose-main(1)/
+energy_trace_ws/
+robot_arm_tracker/
+motion_tracking-main/

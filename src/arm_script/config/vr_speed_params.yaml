@@ -1,0 +1,92 @@
+vr_servo_node:
+  ros__parameters:
+    # 路径规划速度 (MoveGroup 预设姿态)
+    move_group_max_velocity_scaling_factor: 0.5
+    move_group_max_acceleration_scaling_factor: 0.5
+
+    # VR grip_pose 目标位姿跟随
+    # v1.1 比初版更快，但仍保留目标位移、速度和跳变限制。
+    vr_linear_scale: 1.5
+    vr_angular_scale: 1.0  # 兼容旧配置；当前姿态跟随使用 grip_pose 目标姿态 1:1 绑定
+    vr_joint_scale: 1.0
+
+    # 目标位姿误差控制增益
+    follow_position_kp: 3.0
+    follow_orientation_kp: 4.0
+
+    # 绑定安全限制
+    max_follow_translation: 0.30       # m，单次按住扳机期间 TCP 目标离绑定点的最大距离
+    max_follow_rotation_error: 2.60    # rad，当前 TCP 和目标姿态误差超过该值则停机等待重绑
+    vr_jump_translation_threshold: 0.25 # m/帧，VR 数据跳变保护
+    vr_jump_rotation_threshold: 0.75    # rad/帧，VR 姿态跳变保护
+
+    # 实际速度限幅；节点会先按该速度限幅，再归一化给 MoveIt Servo unitless 输入
+    max_linear_speed: 0.35
+    max_angular_speed: 1.20
+
+    # 必须与 arm_moveit_config/config/servo_config.yaml 的 unitless scale 保持一致
+    servo_unitless_linear_scale: 0.7
+    servo_unitless_angular_scale: 8.0
+
+    # 死区
+    position_deadband: 0.003
+    rotation_deadband: 0.01
+    unitless_component_deadband: 0.02
+
+    # 扳机激活阈值 (0.0~1.0)
+    trigger_threshold: 0.5
+
+    # VR 数据超时 (ms)
+    vr_timeout_ms: 200
+
+    # =============================================
+    # 七轴冗余 IK 控制方案
+    #   见 docs/plans/2026-05-11-vr-7dof-redundancy-control-solution.md
+    #   开关默认 false，完全保持原 /delta_twist_cmds 行为；
+    #   切为 true 后，vr_servo_node 会改发 /delta_joint_cmds (7 轴 JointJog)。
+    # =============================================
+    vr_redundancy:
+      use_joint_servo_output: false
+
+      # DLS 阻尼因子。越大越稳但跟随变差。0.05~0.15 区间较常用。
+      damping_lambda: 0.08
+      # 单关节速度限幅 (rad/s)
+      # 注意：要 ≥ max_angular_speed (1.20)，否则 J5/J6 等单关节先饱和导致跟踪误差发散。
+      max_joint_velocity: 1.5
+
+      # 必须与 arm_moveit_config/config/servo_config.yaml 中 scale.joint 保持一致。
+      # 该值是 JointJog 进入 MoveIt Servo 后的实际最大关节速度 (rad/s)。
+      servo_joint_scale: 1.5
+      joint_component_deadband: 0.02
+
+      # 关节代价权重（[-Joint1..Joint7]），越大越不愿意被调用。
+      # J3 设高以避免实机反馈误差被低成本分配到肘部履带关节。
+      # J5/J6 设高以抑制腕部过度参与普通平移。
+      joint_cost_weights: [1.0, 0.8, 2.0, 1.0, 1.4, 1.4, 1.0]
+
+      # 实机稳定输出路径。默认关闭，full_can_vr_servo.launch.py 会打开。
+      # 打开后 vr_servo_node 直接发布平滑 JointTrajectory，绕过 MoveIt Servo
+      # 的 JointJog→Trajectory 转换，避免实机反馈闭环放大腕部速度翻向。
+      direct_trajectory_output: false
+      direct_trajectory_dt: 0.02
+      direct_trajectory_filter_alpha: 0.30
+      direct_trajectory_max_acceleration: 1.2
+      direct_trajectory_wrist_max_acceleration: 0.9
+      j3_hold_position_gain: 0.8
+      j3_hold_max_velocity: 0.18
+      j3_hold_deadband: 0.01
+      j3_hold_position_error_threshold: 0.025
+      j3_hold_rotation_error_threshold: 0.05
+
+      nullspace:
+        j3_hold_gain: 0.8          # 扳机绑定时记录 J3，非必要时拉回绑定姿态
+        j3_hold_deadband: 0.01     # rad，J3 离绑定姿态小于该值不施加保持项
+        j3_hold_max_velocity: 0.15 # rad/s，J3 保持项最大速度，避免快速抢任务
+        j4_center_gain: 0.12       # J4 roll 居中力度
+        j5_center_gain: 0.25       # J5 居中力度
+        j6_center_gain: 0.25       # J6 居中力度
+        j7_center_gain: 0.12       # J7 roll 居中力度
+        j4_j7_pair_gain: 0.05      # J4/J7 roll 均衡力度；保守，避免和中间 pitch 姿态打架
+        j5_j6_pair_gain: 0.15      # J5/J6 均衡力度（让 q5 ≈ q6）
+        limit_avoid_gain: 0.40     # 软限位斥力力度
+        limit_margin: 0.25         # rad，距限位多近开始施加斥力

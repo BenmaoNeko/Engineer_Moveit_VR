@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="arm_description_ros2_control" params="name initial_positions_file">
+        <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+
+        <ros2_control name="${name}" type="system">
+            <hardware>
+                <plugin>arm_hardware_interface/ArmFullDmCanSystem</plugin>
+                <param name="can_iface_0">can0</param>
+                <param name="can_iface_1">can1</param>
+                <param name="j3_belt_coupling_enabled">true</param>
+                <param name="j3_belt_coupling_ratio">0.986</param>
+                <param name="ignore_velocity_commands">true</param>
+            </hardware>
+
+            <!-- ═══════════ J1: DM8009  can0 ═══════════ -->
+            <joint name="Joint1">
+                <param name="esc_id">1</param>
+                <param name="master_id">1</param>
+                <param name="can_bus">0</param>
+                <param name="mit_kp">80</param>
+                <param name="mit_kd">5</param>
+                <param name="joint_direction">-1.0</param>
+                <param name="p_max">3.14159</param>
+                <param name="v_max">45</param>
+                <param name="t_max">54</param>
+                <command_interface name="position"/>
+                <command_interface name="velocity"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions['Joint1']}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <!-- ═══════════ J2: DM8009  can0 ═══════════ -->
+            <joint name="Joint2">
+                <param name="esc_id">2</param>
+                <param name="master_id">2</param>
+                <param name="can_bus">0</param>
+                <param name="mit_kp">100</param>
+                <param name="mit_kd">5</param>
+                <param name="joint_direction">-1.0</param>
+                <param name="p_max">3.14159</param>
+                <param name="v_max">45</param>
+                <param name="t_max">54</param>
+                <command_interface name="position"/>
+                <command_interface name="velocity"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions['Joint2']}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <!-- ═══════════ J3: DM8009  can0 ═══════════ -->
+            <joint name="Joint3">
+                <param name="esc_id">3</param>
+                <param name="master_id">3</param>
+                <param name="can_bus">0</param>
+                <param name="mit_kp">350</param>
+                <param name="mit_kd">5</param>
+                <param name="joint_direction">1.0</param>
+                <param name="p_max">3.14159</param>
+                <param name="v_max">45</param>
+                <param name="t_max">54</param>
+                <command_interface name="position"/>
+                <command_interface name="velocity"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions['Joint3']}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <!-- ═══════════ J4: DM4340  can0 ═══════════ -->
+            <joint name="Joint4">
+                <param name="esc_id">4</param>
+                <param name="master_id">4</param>
+                <param name="can_bus">0</param>
+                <param name="mit_kp">40</param>
+                <param name="mit_kd">2</param>
+                <param name="joint_direction">-1.0</param>
+                <param name="p_max">3.14159</param>
+                <param name="v_max">10</param>
+                <param name="t_max">28</param>
+                <command_interface name="position"/>
+                <command_interface name="velocity"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions['Joint4']}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <!-- ═══════════ J5: DM4340  can1 ═══════════ -->
+            <joint name="Joint5">
+                <param name="esc_id">5</param>
+                <param name="master_id">5</param>
+                <param name="can_bus">1</param>
+                <param name="mit_kp">70</param>
+                <param name="mit_kd">5</param>
+                <param name="joint_direction">-1.0</param>
+                <param name="p_max">3.14159</param>
+                <param name="v_max">10</param>
+                <param name="t_max">28</param>
+                <command_interface name="position"/>
+                <command_interface name="velocity"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions['Joint5']}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <!-- ═══════════ J6: DM4310  can1 ═══════════ -->
+            <joint name="Joint6">
+                <param name="esc_id">6</param>
+                <param name="master_id">6</param>
+                <param name="can_bus">1</param>
+                <param name="mit_kp">20</param>
+                <param name="mit_kd">2</param>
+                <param name="joint_direction">1.0</param>
+                <param name="p_max">3.14</param>
+                <param name="v_max">30</param>
+                <param name="t_max">10</param>
+                <command_interface name="position"/>
+                <command_interface name="velocity"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions['Joint6']}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+
+            <!-- ═══════════ J7: DM4310  can1 ═══════════ -->
+            <joint name="Joint7">
+                <param name="esc_id">7</param>
+                <param name="master_id">7</param>
+                <param name="can_bus">1</param>
+                <param name="mit_kp">20</param>
+                <param name="mit_kd">2</param>
+                <param name="joint_direction">-1.0</param>
+                <param name="p_max">3.14159</param>
+                <param name="v_max">30</param>
+                <param name="t_max">10</param>
+                <command_interface name="position"/>
+                <command_interface name="velocity"/>
+                <state_interface name="position">
+                    <param name="initial_value">${initial_positions['Joint7']}</param>
+                </state_interface>
+                <state_interface name="velocity"/>
+            </joint>
+        </ros2_control>
+    </xacro:macro>
+</robot>

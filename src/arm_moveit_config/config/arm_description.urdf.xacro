@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="arm_description">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:arg name="can_iface" default="can1" />
+    <xacro:arg name="real_joint" default="Joint1" />
+    <xacro:arg name="motor_can_id" default="1" />
+    <xacro:arg name="master_id" default="2" />
+    <xacro:arg name="mit_kp" default="30.0" />
+    <xacro:arg name="mit_kd" default="1.0" />
+    <xacro:arg name="mit_t_ff" default="0.0" />
+    <xacro:arg name="p_max" default="3.141593" />
+    <xacro:arg name="v_max" default="30.0" />
+    <xacro:arg name="t_max" default="10.0" />
+
+    <!-- Import arm_description urdf file -->
+    <xacro:include filename="$(find arm_description)/urdf/arm_description.xacro" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="arm_description.ros2_control.xacro" />
+
+
+    <xacro:arm_description_ros2_control
+        name="HybridDmCanSystem"
+        initial_positions_file="$(arg initial_positions_file)"
+        can_iface="$(arg can_iface)"
+        real_joint="$(arg real_joint)"
+        motor_can_id="$(arg motor_can_id)"
+        master_id="$(arg master_id)"
+        mit_kp="$(arg mit_kp)"
+        mit_kd="$(arg mit_kd)"
+        mit_t_ff="$(arg mit_t_ff)"
+        p_max="$(arg p_max)"
+        v_max="$(arg v_max)"
+        t_max="$(arg t_max)"/>
+
+</robot>

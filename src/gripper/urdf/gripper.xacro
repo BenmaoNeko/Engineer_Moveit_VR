@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="gripper" params="parent">
+    <!-- Joint to connect to parent -->
+    <joint name="gripper_mount_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="gripper_base_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Base Link (corresponding to 'joint7' in original URDF, likely mounting plate) -->
+    <link name="gripper_base_link">
+      <inertial>
+        <origin xyz="0.00159229829486307 3.03769293685721E-17 3.88578058618805E-16" rpy="0 0 0" />
+        <mass value="0.0184613050405303" />
+        <inertia ixx="8.60947560003436E-06" ixy="2.0604916357989E-20" ixz="-1.22602079548841E-20" iyy="4.33694062647206E-06" iyz="9.13156761065055E-22" izz="4.51247507361739E-06" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/joint7.STL" />
+        </geometry>
+        <material name="">
+          <color rgba="1 1 1 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/joint7.STL" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Joint between mounting plate and gripper body -->
+    <joint name="gripper_base_joint" type="fixed">
+      <origin xyz="0.0655 0 0" rpy="0 0 0" />
+      <parent link="gripper_base_link" />
+      <child link="gripper_body_link" />
+    </joint>
+
+    <!-- Gripper Body Link (corresponding to 'base' in original URDF) -->
+    <link name="gripper_body_link">
+      <inertial>
+        <origin xyz="-0.0220178141483311 -1.46991673761058E-05 7.40898860540629E-07" rpy="0 0 0" />
+        <mass value="0.213889664979307" />
+        <inertia ixx="0.000268348264814952" ixy="-4.18337665592199E-08" ixz="-5.31914884369457E-10" iyy="6.05264412423144E-05" iyz="2.71967370704301E-08" izz="0.000235297039169678" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/base.STL" />
+        </geometry>
+        <material name="">
+          <color rgba="0.792156862745098 0.819607843137255 0.929411764705882 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/base.STL" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Left Finger Joint -->
+    <joint name="gripper_left_finger_joint" type="prismatic">
+      <origin xyz="0.00235 0.08515 0" rpy="0 0 0" />
+      <parent link="gripper_body_link" />
+      <child link="gripper_left_finger_link" />
+      <axis xyz="0 1 0" />
+      <limit lower="0" upper="0.04" effort="3" velocity="0.5" />
+    </joint>
+
+    <!-- Left Finger Link -->
+    <link name="gripper_left_finger_link">
+      <inertial>
+        <origin xyz="0.0131911968218567 -0.00906878013347544 0.00232579229728391" rpy="0 0 0" />
+        <mass value="0.0344456970517468" />
+        <inertia ixx="8.91721571416412E-06" ixy="1.33268708371192E-07" ixz="-1.13479059082878E-08" iyy="4.52341135592025E-06" iyz="4.75930254646642E-08" izz="9.65223251357821E-06" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/left.STL" />
+        </geometry>
+        <material name="">
+          <color rgba="0.792156862745098 0.819607843137255 0.929411764705882 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/left.STL" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Right Finger Joint -->
+    <joint name="gripper_right_finger_joint" type="prismatic">
+      <origin xyz="0.00235 -0.08515 0" rpy="0 0 0" />
+      <parent link="gripper_body_link" />
+      <child link="gripper_right_finger_link" />
+      <axis xyz="0 1 0" />
+      <!-- Corrected limits to be valid range [0, 0.04] assuming symmetry -->
+      <limit lower="0" upper="0.04" effort="3" velocity="0.5" />
+    </joint>
+
+    <!-- Right Finger Link -->
+    <link name="gripper_right_finger_link">
+      <inertial>
+        <origin xyz="0.0140290693529432 0.00927849560333248 -0.002460909394643" rpy="0 0 0" />
+        <mass value="0.0347934713584992" />
+        <inertia ixx="8.94406476008116E-06" ixy="-1.33268708371166E-07" ixz="1.13479059082942E-08" iyy="4.55026040183731E-06" iyz="4.75930254646644E-08" izz="9.65376445939945E-06" />
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/right.STL" />
+        </geometry>
+        <material name="">
+          <color rgba="0.792156862745098 0.819607843137255 0.929411764705882 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="package://gripper/meshes/right.STL" />
+        </geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- base_link -->
+  <xacro:property name="base_link_mass" value="1.9964" />
+  <xacro:property name="base_link_ixx" value="0.0027561" />
+  <xacro:property name="base_link_ixy" value="6.322E-08" />
+  <xacro:property name="base_link_ixz" value="2.5215E-06" />
+  <xacro:property name="base_link_iyy" value="0.0090004" />
+  <xacro:property name="base_link_iyz" value="6.1315E-05" />
+  <xacro:property name="base_link_izz" value="0.0087347" />
+
+  <!-- Link1 -->
+  <xacro:property name="Link1_mass" value="1.2437" />
+  <xacro:property name="Link1_ixx" value="0.00090773" />
+  <xacro:property name="Link1_ixy" value="7.6463E-06" />
+  <xacro:property name="Link1_ixz" value="1.6282E-06" />
+  <xacro:property name="Link1_iyy" value="0.0015111" />
+  <xacro:property name="Link1_iyz" value="4.9498E-07" />
+  <xacro:property name="Link1_izz" value="0.0011189" />
+
+  <!-- Link2 -->
+  <xacro:property name="Link2_mass" value="0.81123" />
+  <xacro:property name="Link2_ixx" value="0.0045544" />
+  <xacro:property name="Link2_ixy" value="-1.285E-07" />
+  <xacro:property name="Link2_ixz" value="3.0947E-07" />
+  <xacro:property name="Link2_iyy" value="0.0046604" />
+  <xacro:property name="Link2_iyz" value="-2.4296E-07" />
+  <xacro:property name="Link2_izz" value="0.00021598" />
+
+  <!-- Link3 -->
+  <xacro:property name="Link3_mass" value="0.50766" />
+  <xacro:property name="Link3_ixx" value="0.00019928" />
+  <xacro:property name="Link3_ixy" value="-1.0615E-07" />
+  <xacro:property name="Link3_ixz" value="5.84E-06" />
+  <xacro:property name="Link3_iyy" value="0.00074584" />
+  <xacro:property name="Link3_iyz" value="3.7197E-08" />
+  <xacro:property name="Link3_izz" value="0.00075859" />
+
+  <!-- Link4 -->
+  <xacro:property name="Link4_mass" value="0.4106574560068" />
+  <xacro:property name="Link4_ixx" value="6.74693755412346E-05" />
+  <xacro:property name="Link4_ixy" value="3.96974248009004E-09" />
+  <xacro:property name="Link4_ixz" value="5.40785217266853E-08" />
+  <xacro:property name="Link4_iyy" value="7.88026914950156E-05" />
+  <xacro:property name="Link4_iyz" value="-5.59263376041171E-08" />
+  <xacro:property name="Link4_izz" value="6.88245949806809E-05" />
+
+  <!-- Link5 -->
+  <xacro:property name="Link5_mass" value="0.53279888732523" />
+  <xacro:property name="Link5_ixx" value="4.89963766175737E-05" />
+  <xacro:property name="Link5_ixy" value="-4.03237852353001E-10" />
+  <xacro:property name="Link5_ixz" value="2.00093692973075E-07" />
+  <xacro:property name="Link5_iyy" value="8.48998619247638E-05" />
+  <xacro:property name="Link5_iyz" value="-1.15936226512494E-08" />
+  <xacro:property name="Link5_izz" value="6.65978152964964E-05" />
+
+  <!-- Link6 -->
+  <xacro:property name="Link6_mass" value="0.403036066902309" />
+  <xacro:property name="Link6_ixx" value="6.32939034379206E-05" />
+  <xacro:property name="Link6_ixy" value="-1.65120696249537E-07" />
+  <xacro:property name="Link6_ixz" value="1.12412173152515E-08" />
+  <xacro:property name="Link6_iyy" value="5.38649085863026E-05" />
+  <xacro:property name="Link6_iyz" value="2.72513227781141E-09" />
+  <xacro:property name="Link6_izz" value="5.27623948551104E-05" />
+
+  <!-- Link7 -->
+  <xacro:property name="Link7_mass" value="0.8013309775075924" />
+  <xacro:property name="Link7_ixx" value="7.19955518542438E-06" />
+  <xacro:property name="Link7_ixy" value="-1.3601321158701E-08" />
+  <xacro:property name="Link7_ixz" value="-7.85272643233333E-09" />
+  <xacro:property name="Link7_iyy" value="3.76024151707874E-06" />
+  <xacro:property name="Link7_iyz" value="-3.00842400592955E-08" />
+  <xacro:property name="Link7_izz" value="3.78973485945291E-06" />
+
+  <!-- gripper_base_link -->
+  <xacro:property name="gripper_base_link_mass" value="0.204573951349923" />
+  <xacro:property name="gripper_base_link_ixx" value="0.000267005732739202" />
+  <xacro:property name="gripper_base_link_ixy" value="-4.18337746440037E-08" />
+  <xacro:property name="gripper_base_link_ixz" value="-5.31915572112283E-10" />
+  <xacro:property name="gripper_base_link_iyy" value="5.99844846328396E-05" />
+  <xacro:property name="gripper_base_link_iyz" value="2.71967373877761E-08" />
+  <xacro:property name="gripper_base_link_izz" value="0.000234406579278279" />
+
+  <!-- gripper_left_link -->
+  <xacro:property name="gripper_left_link_mass" value="0.0303360695800218" />
+  <xacro:property name="gripper_left_link_ixx" value="8.41801461649697E-06" />
+  <xacro:property name="gripper_left_link_ixy" value="1.3326870837119E-07" />
+  <xacro:property name="gripper_left_link_ixz" value="-1.13479059082873E-08" />
+  <xacro:property name="gripper_left_link_iyy" value="4.01802886232484E-06" />
+  <xacro:property name="gripper_left_link_iyz" value="4.75930254646638E-08" />
+  <xacro:property name="gripper_left_link_izz" value="9.63493855460442E-06" />
+
+  <!-- gripper_right_link -->
+  <xacro:property name="gripper_right_link_mass" value="0.0296405209665169" />
+  <xacro:property name="gripper_right_link_ixx" value="8.36431652466282E-06" />
+  <xacro:property name="gripper_right_link_ixy" value="-1.33268708371166E-07" />
+  <xacro:property name="gripper_right_link_ixz" value="1.13479059082954E-08" />
+  <xacro:property name="gripper_right_link_iyy" value="3.96433077049072E-06" />
+  <xacro:property name="gripper_right_link_iyz" value="4.75930254646647E-08" />
+  <xacro:property name="gripper_right_link_izz" value="9.63187466296191E-06" />
+
+  <!-- Left_save_eng -->
+  <xacro:property name="Left_save_eng_mass" value="0.322415364559829" />
+  <xacro:property name="Left_save_eng_ixx" value="0.000395568854612755" />
+  <xacro:property name="Left_save_eng_ixy" value="9.97423771781479E-10" />
+  <xacro:property name="Left_save_eng_ixz" value="1.50904321526562E-05" />
+  <xacro:property name="Left_save_eng_iyy" value="0.000398228710837614" />
+  <xacro:property name="Left_save_eng_iyz" value="-8.45936988730684E-11" />
+  <xacro:property name="Left_save_eng_izz" value="0.000312645436539932" />
+
+  <!-- Right_save_eng -->
+  <xacro:property name="Right_save_eng_mass" value="0" />
+  <xacro:property name="Right_save_eng_ixx" value="0" />
+  <xacro:property name="Right_save_eng_ixy" value="0" />
+  <xacro:property name="Right_save_eng_ixz" value="0" />
+  <xacro:property name="Right_save_eng_iyy" value="0" />
+  <xacro:property name="Right_save_eng_iyz" value="0" />
+  <xacro:property name="Right_save_eng_izz" value="0" />
+</robot>
